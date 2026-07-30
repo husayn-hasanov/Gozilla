@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.ig_session*
+*.session
+*.session-journal
+cookies.txt
+*.db
+*.db-shm
+*.db-wal
+uploads/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+

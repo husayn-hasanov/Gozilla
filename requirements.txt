@@ -1,0 +1,41 @@
+# Python (pip) bog'liqliklari.
+#
+# DIQQAT: Bundan tashqari TIZIM darajasida FFmpeg ham kerak (pip bilan emas):
+#   Ubuntu/Debian : sudo apt install -y ffmpeg
+#   Fedora/RHEL   : sudo dnf install -y ffmpeg
+#   Alpine        : apk add ffmpeg
+#   macOS         : brew install ffmpeg
+# FFmpeg video+audio birlashtirish va MP3 yasash uchun majburiy.
+
+python-telegram-bot>=20.0
+yt-dlp>=2024.1.0
+instaloader>=4.10
+python-dotenv>=1.0.0
+
+# Qo'shiqni tanib olish (Shazam) — bepul, API kalit kerak emas.
+# Audio/video fayldan yoki YouTube/Instagram linkidagi audiodan qo'shiqni topadi.
+# Audio parchani ajratish uchun FFmpeg ishlatiladi (yuqorida talab qilingan).
+shazamio>=0.7
+
+# Qo'shiq matni (lyrics) + tarjima (uz/ru/en) — qo'shimcha paket KERAK EMAS:
+#   - Matn: lrclib.net (asosiy) va lyrics.ovh (zaxira) — bepul, kalitsiz.
+#   - Tarjima: Google'ning bepul translate_a/single endpoint'i.
+#   - Topilmasa: Google'da qidirish havolasi.
+# Hammasi mavjud `requests` (instaloader bilan keladi) orqali ishlaydi.
+
+# Instagram cookie-sessiyasini brauzerdan o'qish uchun (IXTIYORIY).
+# Faqat `ig_import_session.py --browser ...` usuli uchun kerak.
+# `--cookies cookies.txt` usulida kerak EMAS.
+browser_cookie3>=0.19
+
+# Instagram 2FA (authenticator) bir martalik kodini AVTOMATIK generatsiya qilish
+# uchun (IXTIYORIY). .env da IG_TOTP_SECRET berilgan bo'lsagina ishlatiladi —
+# u holda sessiya eskirsa bot 2FA kodini o'zi kiritib qayta login qiladi.
+pyotp>=2.9
+
+# User-account (MTProto) orqali katta fayl yuklash + QR-login uchun:
+kurigram>=2.2,<3      # MTProto klienti — pyrogram'ning faol forki (import nomi
+                      # o'sha `pyrogram`): katta fayl bo'laklarini parallel yuklaydi
+tgcrypto>=1.2.5       # Pyrogram shifrlashni tezlashtiradi (tavsiya)
+qrcode[pil]>=7.4      # QR-login uchun QR-kod rasmini yasaydi
+cryptography>=42.0    # session string'larni shifrlab saqlash (Fernet)
